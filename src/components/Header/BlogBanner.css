@@ -1,0 +1,22 @@
+.blog-banner {
+  width: 100%;
+  min-height: 123px;
+  background-color: #5cb85c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.blog-banner__content h1 {
+  color: #fff;
+  font-size: 36px;
+  margin: 0;
+  text-decoration: underline;
+}
+
+.blog-banner__content p {
+  color: #fff;
+  font-size: 14px;
+  margin: 0;
+}
