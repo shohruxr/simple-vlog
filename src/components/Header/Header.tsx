@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
 import "./Header.css";
 
+function Header({ user}) {
 
-
-function Header() {
   return (
     <header className="header">
       <div className="header-container">
@@ -14,15 +13,31 @@ function Header() {
           <Link to="/" className="header-link">
             Home
           </Link>
-          <Link to="/signin" className="header-link">
-            Sign In
-          </Link>
-          <Link to="/signup" className="header-link">
-            Sign Up
-          </Link>
+          {user ? (
+            <>
+              <Link to="/article" className="header-link">
+                ✎ New Article
+              </Link>
+              <Link to="/settings" className="header-link">
+                ⚙ Settings
+              </Link>
+              <Link to="/profile" className="header-link">
+                Profile
+              </Link>
+              {/* <button onClick={handleLogout}>Logout</button> */}
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="header-link">
+                Sign In
+              </Link>
+              <Link to="/signup" className="header-link">
+                Sign Up
+              </Link>
+            </>
+          )}
         </nav>
       </div>
-
     </header>
   );
 }

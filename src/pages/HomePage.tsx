@@ -1,27 +1,31 @@
+import { lazy, useState } from "react";
+import ArticleList from "../components/ArticleCard/ArticleList";
 import { useArticles } from "../hooks/useArticles";
 import Loader from "../Navigation/Loader";
+import "./HomePage.css";
+
+const Pagination = lazy(() => import("../components/Pagination/Pagination"));
+const BlogBanner = lazy(() => import("../components/Header/BlogBanner"));
 
 function HomePage() {
-  const { articles, error } = useArticles(1);
+  const [page, setPage] = useState(1);
+  const { articles, error } = useArticles(page);
   if (error) {
     return <p>Error: {error}</p>;
   }
   if (!articles) {
-    <p>
-      <Loader />
-    </p>;
+    <Loader />;
   }
 
   return (
-    <div>
-      {articles.map((article) => (
-        <div key={article.slug}>
-          <h2>{article.title}</h2>
-          <p>{article.description}</p>
-          <p>Author: {article.author.username}</p>
-        </div>
-      ))}
-    </div>
+    <>
+      <BlogBanner />
+      <main className="home-page">
+        <ArticleList articles={articles} />
+
+        <Pagination page={page} setPage={setPage} />
+      </main>
+    </>
   );
 }
 

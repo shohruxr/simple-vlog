@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getArticles } from "../api/articleApi";
 import type { Article } from "../types/article";
-const limit = 10;
+const limit = 20;
 
 export function useArticles(page) {
   const [articles, setArticles] = useState<Article[]>([]);
@@ -29,7 +29,6 @@ export function useArticles(page) {
 
   return {
     articles,
-
     error,
   };
 }

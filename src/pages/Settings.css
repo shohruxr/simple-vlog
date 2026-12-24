@@ -1,0 +1,90 @@
+.settings-page {
+  width: 100%;
+  padding-top: 28px;
+  padding-bottom: 50px;
+}
+
+.settings-page h1 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 6px;
+}
+
+.settings-form {
+  width: 338px;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+}
+
+.settings-form input,
+.settings-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px 16px;
+  margin-bottom: 11px;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  color: #333;
+}
+
+.settings-form input {
+  height: 34px;
+}
+
+.settings-form textarea {
+  height: 72px;
+  resize: vertical;
+  padding-top: 14px;
+}
+
+.settings-form input:focus,
+.settings-form textarea:focus {
+  border-color: #5cb85c;
+}
+
+.settings-submit {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.settings-submit button {
+  background: #5cb85c;
+  border: 1px solid #5cb85c;
+  color: white;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.settings-submit button:hover {
+  background: #449d44;
+}
+
+.logout-section {
+  width: 338px;
+  max-width: calc(100% - 32px);
+  margin: 10px auto 0;
+}
+
+.logout-section button {
+  background: white;
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.logout-section button:hover {
+  background: #e74c3c;
+  color: white;
+}

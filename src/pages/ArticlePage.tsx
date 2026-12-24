@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { useArticle } from "../hooks/useArticle";
 import Loader from "../Navigation/Loader";
+import "./ArticlePage.css";
 
 function ArticlePage() {
   const { slug } = useParams();
@@ -10,16 +11,11 @@ function ArticlePage() {
   if (!slug) {
     return <p>Article not found...</p>;
   }
-
   if (error) {
     return <p>Error: {error}</p>;
   }
   if (!article) {
-    return (
-      <p>
-        <Loader />
-      </p>
-    );
+    return <Loader />;
   }
   return (
     <div className="article-page">
@@ -31,6 +27,11 @@ function ArticlePage() {
       </div>
       <div className="article-body">
         <ReactMarkdown>{article.body}</ReactMarkdown>
+        <div className="article-tags">
+          {article.tagList.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
       </div>
     </div>
   );

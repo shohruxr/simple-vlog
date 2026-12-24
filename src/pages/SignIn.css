@@ -1,0 +1,40 @@
+
+.signin {
+  max-width: 450px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.signin h1 {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+
+.signin form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.signin input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.signin button {
+  align-self: flex-end;
+  padding: 12px 25px;
+  background: #5cb85c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
