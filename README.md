@@ -76,3 +76,7 @@ export default defineConfig([
 ])
 
 ```
+![My profile](./public/my%20profile.png)
+![Home page](./public/home%20page.png)
+![New article](./public/new%20article.png)
+![Single article](./public/single%20article.png)
