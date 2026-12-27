@@ -1,3 +1,5 @@
+
+
 const API_URL = "https://realworld.habsida.net/api";
 
 // Create article
@@ -99,7 +101,6 @@ export async function favoriteArticle(slug) {
 
 // Unfavorite Article
 
-
 export async function unfavoriteArticle(slug) {
   const token = localStorage.getItem("token");
   if (!token) {
@@ -119,4 +120,30 @@ export async function unfavoriteArticle(slug) {
   }
 
   return data.article;
+}
+
+// My articles
+
+export async function getMyArticles(username) {
+  const response = await fetch(`${API_URL}/articles?author=${username}`);
+
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error("Failed to fetch my articles");
+  }
+
+  return data.articles;
+}
+
+// My favorites
+
+export async function getFavoriteArticles(username) {
+  const response = await fetch(`${API_URL}/articles?favorited=${username}`);
+
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error("Failed to fetch my articles");
+  }
+
+  return data.articles;
 }
