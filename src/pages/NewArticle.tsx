@@ -53,7 +53,7 @@ function NewArticle() {
 
       alert("Success! Article published");
 
-      navigate(`/article/${article.slug}`);
+      navigate(`/articles/${article.slug}`);
     } catch (error) {
       alert(error);
     }
@@ -84,7 +84,7 @@ function NewArticle() {
           required
         />
         <input
-          name={tagInput}
+          name="tagInput"
           onChange={(e) => setTagInput(e.target.value)}
           onKeyDown={handleAddTag}
           placeholder="Add tag"

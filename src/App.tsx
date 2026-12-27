@@ -12,8 +12,6 @@ import Loader from "./Navigation/Loader";
 import NotFound from "./Navigation/NotFound";
 import { getCurrentUser } from "./api/user";
 
-
-
 const SignIn = lazy(() => import("./pages/SignIn"));
 const NewArticle = lazy(() => import("./pages/NewArticle"));
 const SignUp = lazy(() => import("./pages/SignUp"));
@@ -21,7 +19,8 @@ const HomePage = lazy(() => import("./pages/HomePage"));
 const ArticlePage = lazy(() => import("./pages/ArticlePage"));
 const Header = lazy(() => import("./components/Header/Header"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
-const Settings = lazy(() => import("./pages/Settings"))
+const Settings = lazy(() => import("./pages/Settings"));
+const EditArticle = lazy(() => import("./pages/EditArticle"));
 
 function Layout() {
   const [user, setUser] = useState(null);
@@ -39,7 +38,7 @@ function Layout() {
   }, []);
   return (
     <>
-      <Header user={user}  />
+      <Header user={user} />
       <ErrorHandler>
         <Suspense fallback={<Loader />}>
           <Outlet context={{ user, setUser }} />
@@ -55,13 +54,14 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: "article/:slug", element: <ArticlePage /> },
+      { path: "articles/:slug", element: <ArticlePage /> },
       { path: "/login", element: <SignIn /> },
       { path: "/signup", element: <SignUp /> },
       { path: "/profile", element: <ProfilePage /> },
       { path: "/profile/:username", element: <ProfilePage /> },
       { path: "/settings", element: <Settings /> },
-      { path: "/article", element: <NewArticle /> },
+      { path: "/articles", element: <NewArticle /> },
+      { path: "/articles/:slug/edit", element: <EditArticle /> },
       { path: "*", element: <NotFound /> },
     ],
   },

@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 import { getProfile } from "../api/profile";
 import type { User } from "../types/user";
 import type { Profile } from "../types/profileType";
 import "./ProfilePage.css";
+
+const Loader = lazy(() => import("../Navigation/Loader"));
 
 type OutletContextType = {
   user: User | null;
@@ -27,7 +29,7 @@ function ProfilePage() {
     fetchProfile();
   }, [profileUsername]);
   if (!profile) {
-    return <p>Profile not found</p>;
+    return <Loader/>
   }
   const myProfile = user?.username === profile.username;
   return (

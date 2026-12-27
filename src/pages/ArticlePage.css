@@ -1,4 +1,3 @@
-
 .article-page {
   width: 100%;
   max-width: 1200px;
@@ -8,25 +7,19 @@
   background: #fff;
 }
 
-
 .article-page h1 {
   background: #303030;
   color: #fff;
-
   font-size: 30px;
   font-weight: 700;
   line-height: 1.15;
-
   max-width: 100%;
   min-height: 190px;
-
   margin: 0;
   padding: 40px 19% 25px;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
-
   box-sizing: border-box;
 }
 
@@ -74,7 +67,93 @@
   color: #999;
   font-size: 9px;
 }
+.article-actions {
+  max-width: 530px;
+  margin: 25px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.action-author {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 
+.action-author img {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.action-author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.action-author-info span {
+  color: #75b879;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.action-author-info small {
+  color: #bbb;
+  font-size: 8px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.edit-btn {
+  background: transparent;
+  color: #75b879;
+  border: 1px solid #75b879;
+}
+
+.edit-btn:hover {
+  background: #75b879;
+  color: white;
+}
+
+.delete-btn {
+  background: transparent;
+  color: #d9534f;
+  border: 1px solid #d9534f;
+}
+
+.delete-btn:hover {
+  background: #d9534f;
+  color: white;
+}
+.favorite-btn {
+  padding: 6px 12px;
+  background: #75b879;
+  color: white;
+  border: 1px solid #75b879;
+  border-radius: 5px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.favorite-btn:hover {
+  background: #5c9e60;
+  border-color: #5c9e60;
+}
+
+.favorite-btn:active {
+  transform: scale(0.97);
+}
 @media (max-width: 768px) {
   .article-page {
     padding: 20px 15px;

@@ -62,3 +62,28 @@
   color: #999;
   font-size: 9px;
 }
+.article-card {
+  position: relative;
+}
+
+.card-favorite {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: 1px solid #75b879;
+  border-radius: 5px;
+  color: #75b879;
+  padding: 3px 6px;
+  cursor: pointer;
+
+}
+
+.card-favorite.active {
+  color: #75b879;
+}
+
+.card-favorite:hover {
+  background: #75b879;
+  color: white;
+}

@@ -24,7 +24,7 @@ function SignIn() {
     e.preventDefault();
     try {
       const data = await apiSignIn({
-        email: formData.email,
+        email: formData.email.trim(),
         password: formData.password,
       });
       localStorage.setItem("token", data.user.token);

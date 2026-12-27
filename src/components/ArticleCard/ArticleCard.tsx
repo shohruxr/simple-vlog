@@ -1,19 +1,34 @@
 import { Link } from "react-router-dom";
-import type { Article } from "../../types/article";
-import './ArticleCard.css'
+import "./ArticleCard.css";
+import { useState } from "react";
+import { favoriteArticle, unfavoriteArticle } from "../../api/articles";
 
-type ArticleProps = {
-  article: Article;
-};
+function ArticleCard({ article }) {
+  const [favorited, setFavorited] = useState(article.favorited);
+  async function handleFAvorite() {
+    try {
+      const data = favorited
+        ? await unfavoriteArticle(article.slug)
+        : await favoriteArticle(article.slug);
 
-function ArticleCard({ article }: ArticleProps) {
+      setFavorited(data.favorited);
+    } catch (error) {
+      alert(error);
+    }
+  }
   return (
     <div className="article-card">
+      <button
+        className={`card-favorite ${favorited ? "active" : ""} `}
+        onClick={handleFAvorite}
+      >
+        {favorited ? "♥" : "♡"}
+      </button>
       <div className="author-article">
         <img src={article.author.image} alt={article.author.username} />
         <span>{article.author.username}</span>
       </div>
-      <Link to={`/article/${article.slug}`}>
+      <Link to={`/articles/${article.slug}`}>
         <h2>{article.title}</h2>
       </Link>
       <p>{article.description}</p>
