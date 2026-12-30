@@ -27,10 +27,10 @@ function Header({ user }) {
             </>
           ) : (
             <>
-              <Link to="/login" className="header-link">
+              <Link to="/sign-in" className="header-link">
                 Sign In
               </Link>
-              <Link to="/signup" className="header-link">
+              <Link to="/sign-up" className="header-link">
                 Sign Up
               </Link>
             </>

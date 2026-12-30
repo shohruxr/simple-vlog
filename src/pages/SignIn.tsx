@@ -3,10 +3,12 @@ import "./SignIn.css";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { apiSignIn } from "../api/auth";
 import type { User } from "../types/user";
+// import {useForm} from 'react-hook-form'
 
 type OutletContextType = {
   setUser: (user: User | null) => void;
 };
+
 function SignIn() {
   const { setUser } = useOutletContext<OutletContextType>();
   const [formData, setFormData] = useState({

@@ -1,5 +1,3 @@
-
-
 const API_URL = "https://realworld.habsida.net/api";
 
 // Create article
@@ -125,7 +123,12 @@ export async function unfavoriteArticle(slug) {
 // My articles
 
 export async function getMyArticles(username) {
-  const response = await fetch(`${API_URL}/articles?author=${username}`);
+  const token = localStorage.getItem("token");
+  const headers: HeadersInit = token ? { Authorization: `Token ${token}` } : {};
+
+  const response = await fetch(`${API_URL}/articles?author=${username}`, {
+    headers,
+  });
 
   const data = await response.json();
   if (!response.ok) {
@@ -138,7 +141,12 @@ export async function getMyArticles(username) {
 // My favorites
 
 export async function getFavoriteArticles(username) {
-  const response = await fetch(`${API_URL}/articles?favorited=${username}`);
+  const token = localStorage.getItem("token");
+  const headers: HeadersInit = token ? { Authorization: `Token ${token}` } : {};
+
+  const response = await fetch(`${API_URL}/articles?favorited=${username}`, {
+    headers,
+  });
 
   const data = await response.json();
   if (!response.ok) {

@@ -16,9 +16,6 @@ function HomePage() {
   if (error) {
     return <p>Error: {error}</p>;
   }
-  if (!articles) {
-    <Loader />;
-  }
 
   return (
     <>

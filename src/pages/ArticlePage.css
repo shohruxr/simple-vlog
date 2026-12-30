@@ -150,6 +150,10 @@
   background: #5c9e60;
   border-color: #5c9e60;
 }
+.favorite-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 .favorite-btn:active {
   transform: scale(0.97);

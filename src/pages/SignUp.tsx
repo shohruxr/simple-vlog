@@ -16,7 +16,8 @@ function SignUp() {
     repeatPass: "",
   });
   const navigate = useNavigate();
-  async function handleSubmit(e:FormEvent<HTMLFormElement>) {
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (formData.password !== formData.repeatPass) {
       alert("Password do not match");
@@ -35,7 +36,7 @@ function SignUp() {
       alert(error);
     }
   }
-  function handleChange(e:ChangeEvent<HTMLInputElement>) {
+  function handleChange(e: ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
     setFormData((prevData) => ({ ...prevData, [name]: value }));
   }

@@ -11,13 +11,13 @@ import ErrorHandler from "./Navigation/ErroraHandler";
 import Loader from "./Navigation/Loader";
 import NotFound from "./Navigation/NotFound";
 import { getCurrentUser } from "./api/user";
+import Header from "./components/Header/Header";
 
 const SignIn = lazy(() => import("./pages/SignIn"));
 const NewArticle = lazy(() => import("./pages/NewArticle"));
 const SignUp = lazy(() => import("./pages/SignUp"));
 const HomePage = lazy(() => import("./pages/HomePage"));
 const ArticlePage = lazy(() => import("./pages/ArticlePage"));
-const Header = lazy(() => import("./components/Header/Header"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const Settings = lazy(() => import("./pages/Settings"));
 const EditArticle = lazy(() => import("./pages/EditArticle"));
@@ -55,8 +55,8 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: "articles/:slug", element: <ArticlePage /> },
-      { path: "/login", element: <SignIn /> },
-      { path: "/signup", element: <SignUp /> },
+      { path: "/sign-in", element: <SignIn /> },
+      { path: "/sign-up", element: <SignUp /> },
       { path: "/profile", element: <ProfilePage /> },
       { path: "/profile/:username", element: <ProfilePage /> },
       { path: "/settings", element: <Settings /> },
