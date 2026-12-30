@@ -9,7 +9,10 @@ const BlogBanner = lazy(() => import("../components/Header/BlogBanner"));
 
 function HomePage() {
   const [page, setPage] = useState(1);
-  const { articles, error } = useArticles(page);
+  const { articles, error, loading } = useArticles(page);
+  if (loading) {
+    return <Loader />;
+  }
   if (error) {
     return <p>Error: {error}</p>;
   }

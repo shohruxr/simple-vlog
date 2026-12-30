@@ -60,7 +60,7 @@ const router = createBrowserRouter([
       { path: "/profile", element: <ProfilePage /> },
       { path: "/profile/:username", element: <ProfilePage /> },
       { path: "/settings", element: <Settings /> },
-      { path: "/articles", element: <NewArticle /> },
+      { path: "/articles/new", element: <NewArticle /> },
       { path: "/articles/:slug/edit", element: <EditArticle /> },
       { path: "*", element: <NotFound /> },
     ],

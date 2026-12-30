@@ -18,7 +18,7 @@ function ArticlePage() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { user } = useOutletContext<OutletType>();
-  const { article, error } = useArticle(slug);
+  const { article, error, loading } = useArticle(slug);
   const [updatedArticle, setUpdatedArticle] = useState(null);
   const currentArticle = updatedArticle || article;
 
@@ -49,15 +49,18 @@ function ArticlePage() {
       alert(error);
     }
   }
-  if (!slug) {
-    return <p>Article not found...</p>;
+  if (loading) {
+    return <Loader />;
   }
+
   if (error) {
     return <p>Error: {error}</p>;
   }
+
   if (!article) {
     return <Loader />;
   }
+
   return (
     <div className="article-page">
       <h1>{article.title}</h1>
@@ -99,7 +102,11 @@ function ArticlePage() {
             </button>
           </>
         ) : (
-          <button className="favorite-btn" onClick={handleFavorite}>
+          <button
+            className="favorite-btn"
+            onClick={handleFavorite}
+            disabled={!user}
+          >
             {currentArticle?.favorited
               ? "Unfavorite Article"
               : "Favorite Article"}

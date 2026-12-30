@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import "./Header.css";
 
-function Header({ user}) {
-
+function Header({ user }) {
   return (
     <header className="header">
       <div className="header-container">
@@ -15,7 +14,7 @@ function Header({ user}) {
           </Link>
           {user ? (
             <>
-              <Link to="/articles" className="header-link">
+              <Link to="/articles/new" className="header-link">
                 ✎ New Article
               </Link>
               <Link to="/settings" className="header-link">

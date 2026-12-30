@@ -6,10 +6,12 @@ const limit = 20;
 export function useArticles(page) {
   const [articles, setArticles] = useState<Article[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchArticles() {
       try {
+        setLoading(true);
         setError(null);
 
         const offset = (page - 1) * limit;
@@ -22,6 +24,8 @@ export function useArticles(page) {
         } else {
           setError("Something went wrong");
         }
+      } finally {
+        setLoading(false);
       }
     }
     fetchArticles();
@@ -30,5 +34,6 @@ export function useArticles(page) {
   return {
     articles,
     error,
+    loading,
   };
 }

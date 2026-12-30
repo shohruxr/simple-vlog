@@ -3,13 +3,15 @@ import { getArticle } from "../api/articleApi";
 import type { Article } from "../types/article";
 
 export function useArticle(slug) {
-  const [article, setArticle] = useState<Article|null>(null);
+  const [article, setArticle] = useState<Article | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchArticle() {
       try {
-
+        setLoading(true);
+        setArticle(null);
         setError(null);
 
         const data = await getArticle(slug);
@@ -20,7 +22,9 @@ export function useArticle(slug) {
         } else {
           setError("Something went wrong");
         }
-      } 
+      } finally {
+        setLoading(false);
+      }
     }
 
     if (slug) {
@@ -28,5 +32,5 @@ export function useArticle(slug) {
     }
   }, [slug]);
 
-  return { article, error };
+  return { article, error, loading };
 }
