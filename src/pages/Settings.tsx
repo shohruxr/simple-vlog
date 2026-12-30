@@ -3,6 +3,7 @@ import type { User } from "../types/user";
 import "./Settings.css";
 import { updateUser } from "../api/user";
 import { useForm } from "react-hook-form";
+import { ApiError } from "../api/apiError";
 
 type OutletContextType = {
   user: User | null;
@@ -14,7 +15,12 @@ function Settings() {
 
   const navigate = useNavigate();
 
-  const { register, handleSubmit, reset } = useForm({
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
     defaultValues: {
       username: user?.username,
       email: user?.email,
@@ -26,6 +32,12 @@ function Settings() {
 
   async function onSubmit(data) {
     try {
+      const updatedData = { ...data };
+
+      if (!updatedData.password) {
+        delete updatedData.password;
+      }
+
       const updatedUser = await updateUser(data);
       setUser(updatedUser);
 
@@ -38,7 +50,11 @@ function Settings() {
       });
       alert("Settings successfully updated!");
     } catch (error) {
+      alert(error);
       console.log(error);
+      if (error instanceof ApiError) {
+        console.error(error.errors);
+      }
     }
   }
 
@@ -89,6 +105,7 @@ function Settings() {
               "Password 6–40 ta belgi bo'lishi kerak",
           })}
         />
+        {errors.password && <p className="error">{errors.password.message}</p>}
         <div className="settings-submit">
           <button type="submit">Update Settings</button>
         </div>

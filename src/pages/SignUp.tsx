@@ -1,17 +1,33 @@
 import { useNavigate, useOutletContext } from "react-router-dom";
-
+import { showServerErrors } from "../api/apiError";
 import { apiSignUp } from "../api/auth";
 import type { User } from "../types/user";
 import "./SignUp.css";
+
 import { useForm } from "react-hook-form";
 type UserOutletContext = {
   setUser: (user: User | null) => void;
 };
+
+type SignUpFormValues = {
+  username: string;
+  email: string;
+  password: string;
+  repeatPass: string;
+  agree: boolean;
+};
+
 function SignUp() {
   const { setUser } = useOutletContext<UserOutletContext>();
   const navigate = useNavigate();
 
-  const { register, handleSubmit, getValues } = useForm();
+  const {
+    register,
+    handleSubmit,
+    getValues,
+    setError,
+    formState: { errors },
+  } = useForm<SignUpFormValues>();
 
   // async function handleSubmit(e: FormEvent<HTMLFormElement>) {
   //   e.preventDefault();
@@ -51,6 +67,7 @@ function SignUp() {
       navigate("/");
     } catch (error) {
       console.log(error);
+      showServerErrors(error, setError, ["username", "email", "password"]);
     }
   }
 
@@ -73,7 +90,9 @@ function SignUp() {
               },
             })}
           />
-
+          {errors.username && (
+            <p className="error">{errors.username.message}</p>
+          )}
           <input
             type="email"
             placeholder="Email"
@@ -81,7 +100,7 @@ function SignUp() {
               required: "Email kiriting",
             })}
           />
-
+          {errors.email && <p className="error">{errors.email.message}</p>}
           <input
             type="password"
             placeholder="Password"
@@ -97,6 +116,9 @@ function SignUp() {
               },
             })}
           />
+          {errors.password && (
+            <p className="error">{errors.password.message}</p>
+          )}
           <input
             type="password"
             placeholder="Repeat Password"
@@ -106,6 +128,9 @@ function SignUp() {
                 value === getValues("password") || "Parollar bir xil emas",
             })}
           />
+          {errors.repeatPass && (
+            <p className="error">{errors.repeatPass.message}</p>
+          )}
           <label>
             <input
               type="checkbox"
@@ -115,6 +140,7 @@ function SignUp() {
             />{" "}
             I agree to the terms and conditions
           </label>
+          {errors.agree && <p className="error">{errors.agree.message}</p>}
 
           <button type="submit">Sign Up</button>
         </form>

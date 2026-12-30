@@ -1,31 +1,20 @@
 import { Link, useOutletContext } from "react-router-dom";
 import "./ArticleCard.css";
-import { useState } from "react";
-import { favoriteArticle, unfavoriteArticle } from "../../api/articles";
+import { useFavorite } from "../../hooks/useFavorite";
+
 type OutletType = {
   user: { username: string } | null;
 };
 function ArticleCard({ article }) {
   const { user } = useOutletContext<OutletType>();
-  const [favorited, setFavorited] = useState(article.favorited);
-  async function handleFAvorite() {
-    try {
-      const data = favorited
-        ? await unfavoriteArticle(article.slug)
-        : await favoriteArticle(article.slug);
-
-      setFavorited(data.favorited);
-    } catch (error) {
-      alert(error);
-    }
-  }
+  const { favorited, handleFavorite } = useFavorite(article);
 
   return (
     <div className="article-card">
       {user && (
         <button
           className={`card-favorite ${favorited ? "active" : ""} `}
-          onClick={handleFAvorite}
+          onClick={handleFavorite}
         >
           {favorited ? "♥" : "♡"}
         </button>
