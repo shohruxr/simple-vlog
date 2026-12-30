@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import type { User } from "../types/user";
 import "./Settings.css";
 import { updateUser } from "../api/user";
+import { useForm } from "react-hook-form";
 
 type OutletContextType = {
   user: User | null;
@@ -14,40 +14,31 @@ function Settings() {
 
   const navigate = useNavigate();
 
-  const [formData, setFormData] = useState({
-    username: user?.username || "",
-    email: user?.email || "",
-    bio: user?.bio || "",
-    image: "",
-    password: "",
+  const { register, handleSubmit, reset } = useForm({
+    defaultValues: {
+      username: user?.username,
+      email: user?.email,
+      bio: user?.bio,
+      image: user?.image,
+      password: "",
+    },
   });
 
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  }
-  async function handleSubmit(e) {
-    e.preventDefault();
-    const userData = { ...formData };
-
+  async function onSubmit(data) {
     try {
-      const updatedUser = await updateUser(userData);
-
+      const updatedUser = await updateUser(data);
       setUser(updatedUser);
 
-      setFormData({
-        username: formData.username,
-        email: formData.email,
-        bio: formData.bio,
-        image: "",
+      reset({
+        username: updatedUser.username,
+        email: updatedUser.email,
+        bio: updatedUser.bio || "",
+        image: updatedUser.image || "",
         password: "",
       });
-      alert("Success! Your settings have been updated.");
+      alert("Settings successfully updated!");
     } catch (error) {
-      alert(error);
+      console.log(error);
     }
   }
 
@@ -63,41 +54,40 @@ function Settings() {
     <div className="settings-page">
       <h1> Your Settings</h1>
 
-      <form className="settings-form" onSubmit={handleSubmit}>
+      <form className="settings-form" onSubmit={handleSubmit(onSubmit)}>
         <input
-          name="username"
-          value={formData.username}
-          onChange={handleChange}
           placeholder="Username"
-          required
+          {...register("username", {
+            required: "Username kiriting",
+          })}
         />
         <input
           type="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          placeholder="Email Address"
-          required
+          {...register("email", {
+            required: "Email kiriting",
+          })}
         />
 
-        <textarea
-          name="bio"
-          value={formData.bio}
-          onChange={handleChange}
-          placeholder="Input your bio"
-        />
+        <textarea placeholder="Input your bio" {...register("bio")} />
+
         <input
-          name="image"
-          value={formData.image}
-          onChange={handleChange}
           placeholder="Avatar image (URL)"
+          {...register("image", {
+            validate: (value) =>
+              !value ||
+              /^https?:\/\/.+/i.test(value) ||
+              "To'g'ri image URL kiriting",
+          })}
         />
         <input
           type="password"
-          name="password"
-          value={formData.password}
-          onChange={handleChange}
           placeholder="Password"
+          {...register("password", {
+            validate: (value) =>
+              !value ||
+              (value.length >= 6 && value.length <= 40) ||
+              "Password 6–40 ta belgi bo'lishi kerak",
+          })}
         />
         <div className="settings-submit">
           <button type="submit">Update Settings</button>

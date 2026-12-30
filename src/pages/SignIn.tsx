@@ -1,8 +1,8 @@
-import { useState } from "react";
 import "./SignIn.css";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { apiSignIn } from "../api/auth";
 import type { User } from "../types/user";
+import { useForm } from "react-hook-form";
 // import {useForm} from 'react-hook-form'
 
 type OutletContextType = {
@@ -11,51 +11,56 @@ type OutletContextType = {
 
 function SignIn() {
   const { setUser } = useOutletContext<OutletContextType>();
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
+
   const navigate = useNavigate();
+  const { register, handleSubmit } = useForm();
 
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({ ...prevData, [name]: value }));
-  }
+  // async function handleSubmit(e) {
+  //   e.preventDefault();
+  //   try {
+  //     const data = await apiSignIn({
+  //       email: formData.email.trim(),
+  //       password: formData.password,
+  //     });
+  //     localStorage.setItem("token", data.user.token);
+  //     setUser(data.user);
+  //     navigate("/");
+  //   } catch (error) {
+  //     alert(error);
+  //   }
+  // }
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  async function onSubmit(data) {
     try {
-      const data = await apiSignIn({
-        email: formData.email.trim(),
-        password: formData.password,
+      const result = await apiSignIn({
+        email: data.email.trim(),
+        password: data.password,
       });
-      localStorage.setItem("token", data.user.token);
-      setUser(data.user);
+      localStorage.setItem("token", result.user.token);
+      setUser(result.user);
       navigate("/");
     } catch (error) {
-      alert(error);
+      console.log(error);
     }
   }
   return (
     <>
       <div className="signin">
         <h1>Sign In</h1>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit(onSubmit)}>
           <input
             type="email"
-            name="email"
             placeholder="Email"
-            value={formData.email}
-            onChange={handleChange}
-            required
+            {...register("email", {
+              required: "Email kiriting",
+            })}
           />
           <input
             type="password"
-            name="password"
             placeholder="Password"
-            value={formData.password}
-            onChange={handleChange}
-            required
+            {...register("password", {
+              required: "Parol kiriting",
+            })}
           />
           <button type="submit">Sign In</button>
         </form>

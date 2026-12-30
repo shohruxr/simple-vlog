@@ -1,3 +1,5 @@
+import { parseResponse } from "./apiError";
+
 const API_URL = "https://realworld.habsida.net/api";
 
 // Create article
@@ -16,11 +18,7 @@ export async function createArticle(article) {
     body: JSON.stringify({ article: article }),
   });
 
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error("Failed to create article");
-  }
+  const data = await parseResponse(response);
 
   return data.article;
 }
@@ -43,11 +41,7 @@ export async function editArticle(slug, article) {
     body: JSON.stringify({ article }),
   });
 
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error("Failed to edit article");
-  }
+  const data = await parseResponse(response);
 
   return data.article;
 }

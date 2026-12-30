@@ -19,16 +19,17 @@ function ArticleCard({ article }) {
       alert(error);
     }
   }
-  console.log("Current user:", user);
+
   return (
     <div className="article-card">
-      <button
-        className={`card-favorite ${favorited ? "active" : ""} `}
-        onClick={handleFAvorite}
-        disabled={!user}
-      >
-        {favorited ? "♥" : "♡"}
-      </button>
+      {user && (
+        <button
+          className={`card-favorite ${favorited ? "active" : ""} `}
+          onClick={handleFAvorite}
+        >
+          {favorited ? "♥" : "♡"}
+        </button>
+      )}
       <div className="author-article">
         <img src={article.author.image} alt={article.author.username} />
         <span>{article.author.username}</span>

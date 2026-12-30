@@ -1,3 +1,5 @@
+import { parseResponse } from "./apiError";
+
 const API_URL = "https://realworld.habsida.net/api";
 
 export async function apiSignUp(userData) {
@@ -7,11 +9,8 @@ export async function apiSignUp(userData) {
     body: JSON.stringify({ user: userData }),
   });
 
-  const data = await response.json();
+  const data = await parseResponse(response);
 
-  if (!response.ok) {
-    throw new Error(JSON.stringify(data.errors));
-  }
   return data;
 }
 export async function apiSignIn(userData) {
@@ -26,10 +25,7 @@ export async function apiSignIn(userData) {
     }),
   });
 
-  const data = await response.json();
+  const data = await parseResponse(response);
 
-  if (!response.ok) {
-    throw new Error(JSON.stringify(data.errors));
-  }
   return data;
 }

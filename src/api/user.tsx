@@ -1,3 +1,5 @@
+import { parseResponse } from "./apiError";
+
 const API_URL = "https://realworld.habsida.net/api";
 
 export async function getCurrentUser() {
@@ -8,12 +10,10 @@ export async function getCurrentUser() {
 
   try {
     const response = await fetch(`${API_URL}/user`, {
-      method: "GET",
       headers: { Authorization: `Token ${token}` },
     });
     if (!response.ok) {
       localStorage.removeItem("token");
-      throw new Error("Failed to get current user");
       return null;
     }
     const data = await response.json();
@@ -36,9 +36,7 @@ export async function updateUser(userData) {
     body: JSON.stringify({ user: userData }),
   });
 
-  const data = await response.json()
-  if (!response.ok) {
-    throw new Error('Failed to update user')
-  }
-  return data.user
+  const data = await parseResponse(response);
+
+  return data.user;
 }

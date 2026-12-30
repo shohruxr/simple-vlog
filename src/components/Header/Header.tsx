@@ -20,8 +20,17 @@ function Header({ user }) {
               <Link to="/settings" className="header-link">
                 ⚙ Settings
               </Link>
-              <Link to="/profile" className="header-link">
-                Profile
+              <Link to="/profile" className="header-link profile">
+                {user.username}
+                {user.image && (
+                  <img
+                    src={user.image}
+                    alt={user.username}
+                    width={20}
+                    height={20}
+                    style={{ borderRadius: "50%" }}
+                  />
+                )}
               </Link>
               {/* <button onClick={handleLogout}>Logout</button> */}
             </>

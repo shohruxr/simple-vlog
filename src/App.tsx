@@ -1,5 +1,6 @@
 import {
   createBrowserRouter,
+  Navigate,
   // Link,
   Outlet,
   RouterProvider,
@@ -12,6 +13,7 @@ import Loader from "./Navigation/Loader";
 import NotFound from "./Navigation/NotFound";
 import { getCurrentUser } from "./api/user";
 import Header from "./components/Header/Header";
+import { GuestOnly, RequireAuth } from "./components/Guards";
 
 const SignIn = lazy(() => import("./pages/SignIn"));
 const NewArticle = lazy(() => import("./pages/NewArticle"));
@@ -24,6 +26,7 @@ const EditArticle = lazy(() => import("./pages/EditArticle"));
 
 function Layout() {
   const [user, setUser] = useState(null);
+
   useEffect(() => {
     async function checkUser() {
       try {
@@ -54,14 +57,26 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: "articles", element: <HomePage /> },
       { path: "articles/:slug", element: <ArticlePage /> },
-      { path: "/sign-in", element: <SignIn /> },
-      { path: "/sign-up", element: <SignUp /> },
-      { path: "/profile", element: <ProfilePage /> },
-      { path: "/profile/:username", element: <ProfilePage /> },
-      { path: "/settings", element: <Settings /> },
-      { path: "/articles/new", element: <NewArticle /> },
-      { path: "/articles/:slug/edit", element: <EditArticle /> },
+      { path: "profile/:username", element: <ProfilePage /> },
+      {
+        element: <GuestOnly />,
+        children: [
+          { path: "sign-in", element: <SignIn /> },
+          { path: "sign-up", element: <SignUp /> },
+        ],
+      },
+      {
+        element: <RequireAuth />,
+        children: [
+          { path: "articles/new", element: <NewArticle /> },
+          { path: "articles/:slug/edit", element: <EditArticle /> },
+          { path: "settings", element: <Settings /> },
+          { path: "profile", element: <ProfilePage /> },
+        ],
+      },
+      { path: "article/new", element: <Navigate to="/articles/new" replace /> },
       { path: "*", element: <NotFound /> },
     ],
   },
