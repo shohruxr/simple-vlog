@@ -1,53 +1,12 @@
-import { useState } from "react";
 import { createArticle } from "../api/articles";
 import { useNavigate } from "react-router-dom";
 import "./NewArticle.css";
+import ArticleForm from "../components/ArticleForm";
 
 function NewArticle() {
   const navigate = useNavigate();
 
-  const [formData, setFormData] = useState({
-    title: "",
-    description: "",
-    body: "",
-    tagList: [] as string[],
-  });
-
-  const [tagInput, setTagInput] = useState("");
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  }
-
-  function handleAddTag(e) {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      const tag = tagInput.trim();
-      if (!formData.tagList.includes(tag) && tag !== "") {
-        setFormData((prev) => ({
-          ...prev,
-          tagList: [...prev.tagList, tag],
-        }));
-      }
-
-      setTagInput("");
-    }
-  }
-
-  function handleRemoveTag(tag) {
-    setFormData((prev) => ({
-      ...prev,
-      tagList: prev.tagList.filter((item) => item !== tag),
-    }));
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-
+  async function handleCreate(formData) {
     try {
       const article = await createArticle(formData);
 
@@ -61,7 +20,18 @@ function NewArticle() {
 
   return (
     <div className="new-article-page">
-      <form onSubmit={handleSubmit}>
+      <ArticleForm
+        initialData={{
+          title: "",
+          description: "",
+          body: "",
+          tagList: [],
+        }}
+        onSubmit={handleCreate}
+        buttonText="Publish Article"
+        showTags={true}
+      />
+      {/* <form onSubmit={handleSubmit}>
         <input
           name="title"
           value={formData.title}
@@ -100,7 +70,7 @@ function NewArticle() {
           ))}
         </div>
         <button type="submit">Publish Article</button>
-      </form>
+      </form> */}
     </div>
   );
 }

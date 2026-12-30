@@ -14,7 +14,7 @@ function Header({ user }) {
           </Link>
           {user ? (
             <>
-              <Link to="/articles/new" className="header-link">
+              <Link to="/new-article" className="header-link">
                 ✎ New Article
               </Link>
               <Link to="/settings" className="header-link">

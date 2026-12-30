@@ -70,7 +70,7 @@ const router = createBrowserRouter([
       {
         element: <RequireAuth />,
         children: [
-          { path: "articles/new", element: <NewArticle /> },
+          { path: "new-article", element: <NewArticle /> },
           { path: "articles/:slug/edit", element: <EditArticle /> },
           { path: "settings", element: <Settings /> },
           { path: "profile", element: <ProfilePage /> },
