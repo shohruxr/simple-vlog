@@ -1,7 +1,7 @@
 const API_URL = "https://realworld.habsida.net/api";
-const token = localStorage.getItem("token");
 
 export async function getArticles(limit, offset) {
+  const token = localStorage.getItem("token");
   const response = await fetch(
     `${API_URL}/articles?limit=${limit}&offset=${offset}`,
     {
@@ -17,6 +17,7 @@ export async function getArticles(limit, offset) {
 }
 
 export async function getArticle(slug) {
+  const token = localStorage.getItem("token");
   const response = await fetch(`${API_URL}/articles/${slug}`, {
     headers: token ? { Authorization: `Token ${token}` } : {},
   });
