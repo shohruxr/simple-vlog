@@ -3,6 +3,7 @@ import { useNavigate, useOutletContext } from "react-router-dom";
 import { apiSignIn } from "../api/auth";
 import type { User } from "../types/user";
 import { useForm } from "react-hook-form";
+import { showServerErrors } from "../api/apiError";
 // import {useForm} from 'react-hook-form'
 
 type OutletContextType = {
@@ -13,7 +14,12 @@ function SignIn() {
   const { setUser } = useOutletContext<OutletContextType>();
 
   const navigate = useNavigate();
-  const { register, handleSubmit } = useForm();
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = useForm();
 
   // async function handleSubmit(e) {
   //   e.preventDefault();
@@ -40,7 +46,7 @@ function SignIn() {
       setUser(result.user);
       navigate("/");
     } catch (error) {
-      console.log(error);
+      showServerErrors(error, setError, ["email", "password"]);
     }
   }
   return (
@@ -55,6 +61,9 @@ function SignIn() {
               required: "Email kiriting",
             })}
           />
+          {errors.email && (
+            <p className="error">{String(errors.email.message)}</p>
+          )}
           <input
             type="password"
             placeholder="Password"
@@ -62,6 +71,9 @@ function SignIn() {
               required: "Parol kiriting",
             })}
           />
+          {errors.password && (
+            <p className="error">{String(errors.password.message)}</p>
+          )}
           <button type="submit">Sign In</button>
         </form>
       </div>
