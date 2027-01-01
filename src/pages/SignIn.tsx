@@ -74,6 +74,7 @@ function SignIn() {
           {errors.password && (
             <p className="error">{String(errors.password.message)}</p>
           )}
+          {errors.root && <p className="error">{errors.root.message}</p>}
           <button type="submit">Sign In</button>
         </form>
       </div>

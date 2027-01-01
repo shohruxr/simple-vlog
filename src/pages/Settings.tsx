@@ -3,7 +3,7 @@ import type { User } from "../types/user";
 import "./Settings.css";
 import { updateUser } from "../api/user";
 import { useForm } from "react-hook-form";
-import { ApiError } from "../api/apiError";
+import { ApiError, showServerErrors } from "../api/apiError";
 
 type OutletContextType = {
   user: User | null;
@@ -19,6 +19,7 @@ function Settings() {
     register,
     handleSubmit,
     reset,
+    setError,
     formState: { errors },
   } = useForm({
     defaultValues: {
@@ -31,14 +32,19 @@ function Settings() {
   });
 
   async function onSubmit(data) {
+    const updatedData = {
+      username: data.username,
+      email: data.email,
+      bio: data.bio,
+      image: data.image,
+      ...(data.password ? { password: data.password } : {}),
+    };
+
+    // if (!updatedData.password) {
+    //   delete updatedData.password;
+    // }
     try {
-      const updatedData = { ...data };
-
-      if (!updatedData.password) {
-        delete updatedData.password;
-      }
-
-      const updatedUser = await updateUser(data);
+      const updatedUser = await updateUser(updatedData);
       setUser(updatedUser);
 
       reset({
@@ -50,8 +56,13 @@ function Settings() {
       });
       alert("Settings successfully updated!");
     } catch (error) {
-      alert(error);
-      console.log(error);
+      showServerErrors(error, setError, [
+        "username",
+        "email",
+        "bio",
+        "image",
+        "password",
+      ]);
       if (error instanceof ApiError) {
         console.error(error.errors);
       }
@@ -77,14 +88,20 @@ function Settings() {
             required: "Username kiriting",
           })}
         />
+        {errors.username && (
+          <p className="error">{String(errors.username.message)}</p>
+        )}
         <input
           type="email"
           {...register("email", {
             required: "Email kiriting",
           })}
         />
-
+        {errors.email && (
+          <p className="error">{String(errors.email.message)}</p>
+        )}
         <textarea placeholder="Input your bio" {...register("bio")} />
+        {errors.bio && <p className="error">{String(errors.bio.message)}</p>}
 
         <input
           placeholder="Avatar image (URL)"
@@ -105,8 +122,11 @@ function Settings() {
               "Password 6–40 ta belgi bo'lishi kerak",
           })}
         />
-        {errors.password && <p className="error">{errors.password.message}</p>}
+        {errors.password && (
+          <p className="error">{String(errors.password.message)}</p>
+        )}
         <div className="settings-submit">
+          {errors.root && <p className="error">{errors.root.message}</p>}
           <button type="submit">Update Settings</button>
         </div>
       </form>

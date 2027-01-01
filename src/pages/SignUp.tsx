@@ -142,6 +142,7 @@ function SignUp() {
           </label>
           {errors.agree && <p className="error">{errors.agree.message}</p>}
 
+          {errors.root && <p className="error">{errors.root.message}</p>}
           <button type="submit">Sign Up</button>
         </form>
       </div>
